@@ -11,10 +11,10 @@ Name             | Description
 `amount`         | `int` Number of units in the group
 `empty`          | `bool` Is the group empty
 `exists`         | `bool` Is the group not empty
-`center`         | `Point2` Returns the central point of a unit group, assumes `self.amount` > 0
+`center`         | `Point2` Returns the central point of a unit group, assumes `self.amount > 0`
 `tags(pos)`      | `Set[int]` Returns a set of all unit tags in this unit group
-`closest_distance_to(pos)` | `float` distance to the closest in the group to `position`
-`furthest_distance_to(pos)` | `float` distance to the furthest in the group to `position`
+`closest_distance_to(pos)` | `float` distance to the closest unit in the group to `position: Unit or Point2`
+`furthest_distance_to(pos)` | `float` distance to the furthest unit in the group to `position: Unit or Point2`
 
 ## Unit selectors
 
@@ -46,13 +46,14 @@ Name                             | Description
 
 Name                              | Description
 ----------------------------------|-------------
-`filter(predicate)`               | Selects all units for which predicate returns True
-`closer_than(distance, position)` | All units closer than `distance` to the `position`
-`further_than(distance, position)`| All units further than `distance` to the `position`
-`tags_in(set)`                    | Returns all units whose tags are in `set`. Can be used as the reverse of `Units.tags`
-`tags_not_in(set)`                | Returns all units whose tags are not in `set`
-`of_type(set)`                    | Returns all units that are of type `UnitTypeId` in the `set`. E.g. set = {UnitTypeId.MARINE, UnitTypeId.MARAUDER}
-`exclude_type(set)`               | Returns all units that are not of type `UnitTypeId` in the `set`. E.g. set = {UnitTypeId.OVERLORD, UnitTypeId.LARVA, UnitTypeId.EGG}
+`filter(predicate)`               | Selects all units for which predicate returns True, e.g. `self.units.filter(lambda u: u.can_attack_ground)` returns all units that have a ground attack
+`closer_than(distance, position)` | All units closer than `distance: int` to the `position: Unit or Point2`
+`further_than(distance, position)`| All units further than `distance: int` to the `position: Unit or Point2`
+`tags_in(set)`                    | Returns all units whose tags are in `set`. Can be used as the reverse of `Units.tags`, e.g. `self.units(UnitTypeId.QUEEN).tags_in(self.queen_tags_assigned_to_do_injects)`
+`tags_not_in(set)`                | Returns all units whose tags are not in `set`, e.g. `self.units(QUEEN).tags_not_in(self.queen_tags_assigned_to_do_injects)`
+`of_type(set)`                    | Returns all units that are of type `UnitTypeId` in the `set`, e.g. `self.units.of_type({UnitTypeId.ZERGLING, UnitTypeId.ROACH, UnitTypeId.HYDRALISK, UnitTypeId.BROODLORD})`
+`exclude_type(set)`               | Returns all units that are not of type `UnitTypeId` in the `set`, e.g. `self.known_enemy_units.exclude_type({OVERLORD})`
+Try to always use a `set` for the last four filters, since `item in my_set` operation is `O(1)`.
 
 
 
@@ -60,14 +61,14 @@ Name                              | Description
 
 Name                       | Description
 ---------------------------|-------------
-`ready`                    | Is ready (building done, unit fully spawned)
+`ready`                    | Is ready (building done, unit fully spawned). Ideal to check if a structure requirement is met
 `not_ready`                |
 `noqueue`                  | Command queue is empty 
-`idle`                     | No assigned action
+`idle`                     | Same as above
 `owned`                    | Owned by this player
 `enemy`                    | Owned by opponent
 `structure`                | Is structure
-`not_structure`            |
+`not_structure`            | Is not structure
 `flying`                   | Is flying
 `not_flying`               | Is not flying
 `gathering`                | Is mining from minerals or gas
@@ -75,7 +76,7 @@ Name                       | Description
 `collecting`               | Is mining or returning from minerals or gas
 `mineral_field`            | Is mineral field
 `vespene_geyser`           | Is vespene geyser
-`in_attack_range_of(unit)` | Returns all units that the unit in the argument can shoot at
+`in_attack_range_of(unit [, distance])` | Returns all units that the unit in the argument can shoot at. Ideal to check which enemy zerglings a marine of yours can shoot at. Optional `distance: float` parameter to check if the enemy is 1 range outside of shooting range.
 
 ### Sorting
 
@@ -83,7 +84,7 @@ Name                             | Description
 ---------------------------------|-------------
 `prefer_idle`                    | `property` Prefer idle units
 `prefer_close_to(position)`      | Prefer units closer to the `position`
-`sorted(keyfn, reverse=False)`   | Sorts units by keyfn
+`sorted(keyfn, reverse=False)`   | Sorts units by keyfn. E.g. `self.units.sorted(lambda u: u.health + u.shield` returns a sorted `Units` object by unit health (ascending)
 
 # Unit
 
