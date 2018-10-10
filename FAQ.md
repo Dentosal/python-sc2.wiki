@@ -29,6 +29,7 @@ realtime=True on the other hand will not wait and will strictly continue. So you
 Bots that have been put on the [Bot ladder](http://sc2ai.net/) can be found here:
 - [Bot by Hannessa](https://github.com/Hannessa/sc2-bots/tree/master/cannon-lover)
 - [Bot by BuRny](https://github.com/BurnySc2/burny-bots-python-sc2/tree/master/CreepyBot)
+- [Bot by Matuiss2 - Tweakimp - Thommath](https://github.com/Matuiss2/Greedy_bot)
 - a collection of ladder bots (not restricted to python-sc2) https://github.com/m1ndgames/sc2ai-ladderbot-collection
 
 Also the source code of bots from the ladder are sometimes publicly available.
