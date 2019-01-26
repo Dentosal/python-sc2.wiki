@@ -38,8 +38,8 @@ Return a unit group of type `Units`
 
 Name                             | Description
 ---------------------------------|-------------
-`take(n)`                        | Takes first `n` units in the group, or all if the group is smaller
-`take(n, True)`                  | Takes first `n` units in the group (requires the group to contain at least that many units)
+`take(n)`                        | Takes first `n` units in the group (requires the group to contain at least that many units)
+`take(n, require_all=False)`     | Takes first `n` units in the group, or all if the group is smaller
 `random_group_of(n)`             | A random subgroup of n units
 
 ### Filters
