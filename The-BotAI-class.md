@@ -2,33 +2,34 @@ The class `sc2.BotAI` provides a base class for all bots. It has methods that ca
 
 # Properties
 
-Name                    | Description
-------------------------|-------------
-`player_id`             | Unique identifier (int: 1 or 2)
-`race`                  | Your bot's race. One of `Race.Zerg`, `Race.Terran`, `Race.Protoss`, `Race.Random`
-`enemy_race`            | The opponent race
-`time`                  | The game time in seconds (float)
-`start_location`        | A [Point2](https://github.com/Dentosal/python-sc2/blob/f045e9883f9083ee94a2da4631a4a637c568a734/sc2/position.py#L71) of your spawn location
-`enemy_start_locations` | A `list` of possible enemy start locations as `Point2`
-`known_enemy_units`     | A `list` of known (and seen) enemy units, including structures
-`known_enemy_structures`| A `list` of known (and seen) enemy structures
-`main_base_ramp`        | Your main base ramp as [Ramp](https://github.com/Dentosal/python-sc2/blob/f045e9883f9083ee94a2da4631a4a637c568a734/sc2/game_info.py#L12) object. Right now there are terran building positions for the ramp available for supply depots and barracks placement.
-`expansion_locations`   | A `dict` with key: `Point2` and value: `Units` of each bases' resources (including vespene gas) with the `key` being the center of these
-`owned_expansions`      | A `list` of expansions owned by the player
+Name                    | Type | Description
+------------------------|--|----------
+`player_id`             | `int` | Unique identifier `(1 or 2)`
+`race`                  | [`Race`](https://github.com/Blizzard/s2client-api/blob/d9ba0a33d6ce9d233c2a4ee988360c188fbe9dbf/include/sc2api/sc2_gametypes.h#L16) | Your bot's race
+`enemy_race`            | [`Race`](https://github.com/Blizzard/s2client-api/blob/d9ba0a33d6ce9d233c2a4ee988360c188fbe9dbf/include/sc2api/sc2_gametypes.h#L16) | The opponent race. Stays `Random` even if you scout a random players race.
+`time`                  | `float` | Game time in `seconds` 
+`time_formatted`        | `str` | Game time in `minutes:seconds` format
+`start_location`        | [`Point2`](https://github.com/Dentosal/python-sc2/blob/f045e9883f9083ee94a2da4631a4a637c568a734/sc2/position.py#L71)| Your spawn location
+`enemy_start_locations` | `list[`[`Point2`](https://github.com/Dentosal/python-sc2/blob/f045e9883f9083ee94a2da4631a4a637c568a734/sc2/position.py#L71)`]` |  Possible enemy start locations
+`known_enemy_units`     | [`Units`](https://github.com/Dentosal/python-sc2/blob/f045e9883f9083ee94a2da4631a4a637c568a734/sc2/units.py#L8)|  Currently visible enemy units and structures, also snapshots of the seen structures in the fog of war
+`known_enemy_structures`| [`Units`](https://github.com/Dentosal/python-sc2/blob/f045e9883f9083ee94a2da4631a4a637c568a734/sc2/units.py#L8)|  Currently visible structures and snapshots of the seen structures in the fog of war
+`main_base_ramp`        | [`Ramp`](https://github.com/Dentosal/python-sc2/blob/f045e9883f9083ee94a2da4631a4a637c568a734/sc2/game_info.py#L12) |  Your main base ramp. There are terran building positions for the ramp available for supply depots and barracks placement.
+`expansion_locations`   | `dict`[[`Point2`](https://github.com/Dentosal/python-sc2/blob/f045e9883f9083ee94a2da4631a4a637c568a734/sc2/position.py#L71):[`Units`](https://github.com/Dentosal/python-sc2/blob/f045e9883f9083ee94a2da4631a4a637c568a734/sc2/units.py#L8)] |  A `dict` with key: [`Point2`](https://github.com/Dentosal/python-sc2/blob/f045e9883f9083ee94a2da4631a4a637c568a734/sc2/position.py#L71) and value: [`Units`](https://github.com/Dentosal/python-sc2/blob/f045e9883f9083ee94a2da4631a4a637c568a734/sc2/units.py#L8) of each bases' resources (minerals and gas geysers) with the `key` being optimal base location
+`owned_expansions`      | `dict`[[`Point2`](https://github.com/Dentosal/python-sc2/blob/f045e9883f9083ee94a2da4631a4a637c568a734/sc2/position.py#L71):[`Unit`](https://github.com/Dentosal/python-sc2/blob/f045e9883f9083ee94a2da4631a4a637c568a734/sc2/units.py#L8)]|  A `dict` with `key` [`Point2`](https://github.com/Dentosal/python-sc2/blob/f045e9883f9083ee94a2da4631a4a637c568a734/sc2/position.py#L71) of the own expansion locations and `value` [`Unit`](https://github.com/Dentosal/python-sc2/blob/f045e9883f9083ee94a2da4631a4a637c568a734/sc2/units.py#L8) the own expansion at that location
 &nbsp;|
-`workers`               | Own workers as [Units](https://github.com/Dentosal/python-sc2/blob/f045e9883f9083ee94a2da4631a4a637c568a734/sc2/units.py#L8) object
-`units`                 | Own units as [Units](https://github.com/Dentosal/python-sc2/blob/f045e9883f9083ee94a2da4631a4a637c568a734/sc2/units.py#L8) object
-`townhalls`             | Own townhalls as [Units](https://github.com/Dentosal/python-sc2/blob/f045e9883f9083ee94a2da4631a4a637c568a734/sc2/units.py#L8) object
-`geysers`               | Own geysers as [Units](https://github.com/Dentosal/python-sc2/blob/f045e9883f9083ee94a2da4631a4a637c568a734/sc2/units.py#L8) object
-`minerals`              | Amount of minerals (int)
-`vespene`               | Amount of vespene gas (int)
-`supply_used`           | Current supply used by units
-`supply_cap`            | Current supply cap limited by bases and supply depots, pylons, overlords
-`supply_left`           | `supply_cap` - `supply_used` 
+`workers`               | [`Units`](https://github.com/Dentosal/python-sc2/blob/f045e9883f9083ee94a2da4631a4a637c568a734/sc2/units.py#L8)|  Own workers
+`units`                 | [`Units`](https://github.com/Dentosal/python-sc2/blob/f045e9883f9083ee94a2da4631a4a637c568a734/sc2/units.py#L8)|  Own units
+`townhalls`             | [`Units`](https://github.com/Dentosal/python-sc2/blob/f045e9883f9083ee94a2da4631a4a637c568a734/sc2/units.py#L8)|  Own townhalls
+`geysers`               | [`Units`](https://github.com/Dentosal/python-sc2/blob/f045e9883f9083ee94a2da4631a4a637c568a734/sc2/units.py#L8)|  Own gas extraction buildings
+`minerals`              | `int` |  Amount of minerals
+`vespene`               | `int` |  Amount of vespene gas
+`supply_used`           | `int` |  Current supply used by units
+`supply_cap`            | `int` |  Current supply cap limited by bases, supply depots (+ extra calldown supply), pylons, overlords and overseers.
+`supply_left`           | `int` | Difference `supply_cap` - `supply_used`. Can be negative.
 &nbsp;|
-`_game_info`            | A [GameInfo](https://github.com/Dentosal/python-sc2/blob/master/sc2/game_info.py) object, contains the initial/static game state (for more info see below)
-`_game_data`            | A [GameData](https://github.com/Dentosal/python-sc2/blob/master/sc2/game_data.py) object, contains data about units, abilities, upgrades, buffs and effects
-`state`                 | A [GameState](https://github.com/Dentosal/python-sc2/blob/master/sc2/game_state.py) object, contains data about the current state of the game (fore more info see below)
+`game_info`            | [`GameInfo`](https://github.com/Dentosal/python-sc2/blob/master/sc2/game_info.py)|  Contains the initial/static game state (for more info see below)
+`_game_data`            | [`GameData`](https://github.com/Dentosal/python-sc2/blob/master/sc2/game_data.py)| Contains data about units, abilities, upgrades, buffs and effects
+`state`                 | [`GameState`](https://github.com/Dentosal/python-sc2/blob/master/sc2/game_state.py)| Contains data about the current state of the game (fore more info see below)
 
 # Methods
 
