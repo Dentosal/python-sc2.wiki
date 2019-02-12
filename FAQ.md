@@ -6,6 +6,9 @@ If you want to make a machine learning/deep learning bot, pysc2 is probably the 
 # How do I do \<something\>?
 Feel free to take a look at [the protoss/terran/zerg examples](https://github.com/Dentosal/python-sc2/tree/master/examples).
 
+# Why should I use `self.do_actions` instead of `self.do`?
+Gathering your actions in a list and then doing all actions at once is just one call while you have to do a call for every `self.do`action. That makes `self.do_actions` much faster.
+
 # What do I have access to in the step() function?
 You have access to:
 
