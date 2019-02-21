@@ -159,7 +159,7 @@ Name               | Description
 `sight_range`      | `float`
 `movement_speed`   | `float` Does not include effects
 `is_carrying_minerals`| `bool`
-`is_carrying_vespene`| `float`
+`is_carrying_vespene`| `bool`
 `is_selected`      |
 `orders`           | `List[UnitOrder]` Order queue
 `noqueue`          | `bool` Is the order queue empty
