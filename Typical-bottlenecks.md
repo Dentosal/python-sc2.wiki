@@ -9,7 +9,7 @@ self.units(ZERGLING).filter(lambda unit: unit.health_percentage > 0.5)
     .closer_than(3, self.start_location).noqueue
 ```
 
-This creates four new unit objects every time you call it.
+This creates four new `Units` objects every time you call it.
 
 **FAST:**
 
@@ -19,7 +19,7 @@ self.units.filter(lambda unit: unit.type_id==ZERGLING and unit.noqueue
     and unit.health_percentage > 0.5 and unit.distance_to(self.start_location) < 3)
 ```
 
-This only creates one new unit object. You can improve it even more by ordering it so that the other units get filtered out as early as possible.
+This only creates one new `Units` object. You can improve it even more by ordering it so that the other units get filtered out as early as possible.
 
 ***
 
