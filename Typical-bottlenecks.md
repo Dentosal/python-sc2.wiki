@@ -71,3 +71,5 @@ if self.minerals >= 100:
 ```
 
 This will skip the functions that can not build anything anyways because the resources are not sufficient.
+
+You can also do these checks inside the building functions to keep the code cleaner.
