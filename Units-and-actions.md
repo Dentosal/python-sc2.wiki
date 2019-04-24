@@ -172,7 +172,7 @@ Name               | Description
 `is_idle`          | No current action, same as noqueue
 `add_on_tag`       | `int` Returns 0 if this unit has no addon, else returns the addon's tag
 `add_on_land_position`| `Point2` Assuming this unit is an addon, this returns the exact position a terran structure has to land to attach to the addon
-`has_add_on`       | `bool` if `add_on_tag` == 0
+`has_add_on`       | `bool` Checks if unit has an addon attached.
 `assigned_harvesters`| `int` how many workers are mining minerals (if unit is a townhalls) or mining gas (if unit is refinery/extractor/assimilator)
 `ideal_harvesters`| `int` how many workers ideally should be mining minerals (if unit is a townhalls) or mining gas (if unit is refinery/extractor/assimilator)
 `surplus_harvesters`| `int` assigned_harvesters - ideal_harvesters returns negative number if too few are mining
