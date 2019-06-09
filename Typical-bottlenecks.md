@@ -63,11 +63,11 @@ This will call the three functions in every frame, even if they cant build anyth
 ```python
 # in on_step
 if self.minerals >= 100:
-	self.build_depots()
-	if self.minerals >= 150:
-		self.build_barracks()
-		if self.minerals >= 400:
-		self.expand()
+    self.build_depots()
+    if self.minerals >= 150:
+        self.build_barracks()
+        if self.minerals >= 400:
+            self.expand()
 ```
 
 This will skip the functions that can not build anything anyways because the resources are not sufficient.
